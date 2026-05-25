@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FleetCard from '../components/FleetCard.astro';
+---
+
+<BaseLayout title="Fleet" description="Explore our fleet of GPS-tracked, insured freight vehicles serving road and air cargo across India.">
+  <HeroSection
+    title="Our Fleet"
+    subtitle="A modern, GPS-tracked fleet of 500+ vehicles maintained to the highest safety and operational standards. Every vehicle is insured, regularly serviced, and operated by trained professionals."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Fleet', href: '/fleet' },
+    ]}
+  />
+
+  <!-- Fleet Cards -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <FleetCard
+          name="Open Body Truck"
+          image="/images/fleet-open-body.jpg"
+          capacity="20 ft | 7 ton capacity"
+          features={['GPS tracked', 'Fully insured', '24/7 operations', 'Ideal for non-perishable goods']}
+          stagger={1}
+        />
+        <FleetCard
+          name="Container Truck"
+          image="/images/fleet-container.jpg"
+          capacity="32 ft | 15 ton capacity"
+          features={['GPS tracked', 'Fully insured', '24/7 operations', 'Weather-protected cargo area']}
+          stagger={2}
+        />
+        <FleetCard
+          name="Mini Truck / Canter"
+          image="/images/fleet-mini-truck.jpg"
+          capacity="14 ft | 3.5 ton capacity"
+          features={['GPS tracked', 'Fully insured', 'Urban-friendly dimensions', 'Quick turnaround deliveries']}
+          stagger={3}
+        />
+        <FleetCard
+          name="Air Cargo"
+          image="/images/fleet-air-cargo.jpg"
+          capacity="Up to 1000 kg per shipment"
+          features={['Priority handling', 'Cold-chain capable', 'Next-day metro delivery', 'Real-time tracking']}
+          stagger={4}
+        />
+        <FleetCard
+          name="Refrigerated Truck"
+          image="/images/fleet-refrigerated.jpg"
+          capacity="Temperature controlled | 10 ton"
+          features={['GPS tracked', 'Fully insured', '-20°C to +25°C range', 'Pharma & food compliant']}
+          stagger={5}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Highlights -->
+  <section class="py-16 lg:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Fleet Standards</h2>
+        <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">All vehicles are GPS-tracked, regularly maintained, and operated by trained drivers with minimum 5 years of commercial driving experience.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="animate-on-scroll stagger-1 bg-white border border-slate-200 rounded-xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 bg-blue-50 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Live GPS Tracking</h3>
+          <p class="text-slate-600 text-sm">Every vehicle equipped with real-time GPS. Track your shipment on a live map 24/7 with automated alerts for key milestones.</p>
+        </div>
+        <div class="animate-on-scroll stagger-2 bg-white border border-slate-200 rounded-xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 bg-green-50 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Comprehensive Insurance</h3>
+          <p class="text-slate-600 text-sm">Full cargo insurance from door to door. Coverage for all transit risks including accidents, theft, and natural disasters.</p>
+        </div>
+        <div class="animate-on-scroll stagger-3 bg-white border border-slate-200 rounded-xl p-6 text-center">
+          <div class="w-14 h-14 mx-auto mb-4 bg-orange-50 rounded-full flex items-center justify-center">
+            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">24/7 Operations</h3>
+          <p class="text-slate-600 text-sm">Round-the-clock dispatch and support. Our control tower monitors every vehicle and proactively manages any transit disruptions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

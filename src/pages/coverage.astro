@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+
+const regions = [
+  {
+    name: 'North India',
+    icon: '🟦',
+    type: 'road',
+    states: ['Delhi', 'Haryana', 'Punjab', 'Uttar Pradesh', 'Rajasthan', 'Himachal Pradesh'],
+  },
+  {
+    name: 'South India',
+    icon: '🟦',
+    type: 'road',
+    states: ['Karnataka', 'Tamil Nadu', 'Telangana', 'Kerala', 'Andhra Pradesh'],
+  },
+  {
+    name: 'West India',
+    icon: '🟦',
+    type: 'road',
+    states: ['Maharashtra', 'Gujarat', 'Goa'],
+  },
+  {
+    name: 'East India',
+    icon: '🟦',
+    type: 'road',
+    states: ['West Bengal', 'Odisha', 'Bihar', 'Jharkhand', 'Assam'],
+  },
+  {
+    name: 'Central India',
+    icon: '🟦',
+    type: 'road',
+    states: ['Madhya Pradesh', 'Chhattisgarh'],
+  },
+  {
+    name: 'International Corridors',
+    icon: '🟧',
+    type: 'air',
+    states: ['Nepal', 'Bangladesh', 'UAE (Air Freight)'],
+  },
+];
+
+const hubs = [
+  { city: 'Mumbai', address: 'Freight House, Andheri East, Mumbai - 400069' },
+  { city: 'Delhi', address: 'Logistics Park, Mahipalpur, New Delhi - 110037' },
+  { city: 'Chennai', address: 'Cargo Complex, Ambattur Industrial Estate, Chennai - 600058' },
+  { city: 'Kolkata', address: 'Transport Nagar, Dankuni, Kolkata - 712311' },
+  { city: 'Bangalore', address: 'Peenya Industrial Area, Phase 2, Bangalore - 560058' },
+];
+---
+
+<BaseLayout title="Coverage" description="Operating across 28 Indian states and 3 international corridors with road and air freight coverage.">
+  <HeroSection
+    title="Our Coverage Network"
+    subtitle="Operating across 28 Indian states and 3 international corridors with dedicated hubs in every major logistics center."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Coverage', href: '/coverage' },
+    ]}
+  />
+
+  <!-- Region Cards -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Coverage Regions</h2>
+        <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+          Our network spans the entire Indian subcontinent with strategically positioned routes and hubs for optimal transit times.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {regions.map((region, i) => (
+          <div class={`animate-on-scroll stagger-${Math.min(i + 1, 6)} bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg hover:border-slate-300 transition-all duration-300`}>
+            <div class="flex items-center gap-3 mb-4">
+              <h3 class="text-lg font-bold text-slate-900">{region.name}</h3>
+              <span class={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${region.type === 'air' ? 'bg-orange-100 text-accent-dark' : 'bg-blue-100 text-primary'}`}>
+                {region.type === 'air' ? '✈ Air' : '🚛 Road'}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {region.states.map((state) => (
+                <span class="inline-block px-3 py-1.5 bg-slate-100 text-slate-700 text-sm rounded-full font-medium">
+                  {state}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Placeholder -->
+  <section class="py-16 lg:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="animate-on-scroll">
+        <div class="bg-white border border-slate-200 rounded-xl p-8 lg:p-12 text-center">
+          <div class="max-w-lg mx-auto">
+            <svg class="w-24 h-24 mx-auto mb-6 text-slate-300" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Simplified India outline -->
+              <path d="M50 10 C35 10, 25 20, 22 30 C20 35, 18 42, 20 48 C22 54, 25 58, 28 62 C30 65, 32 68, 35 72 C37 75, 40 78, 42 82 C44 86, 46 90, 48 94 C49 96, 50 98, 50 100 C50 98, 51 96, 52 94 C54 90, 56 86, 58 82 C60 78, 63 75, 65 72 C68 68, 70 65, 72 62 C75 58, 78 54, 80 48 C82 42, 80 35, 78 30 C75 20, 65 10, 50 10Z" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+              <!-- Hub dots -->
+              <circle cx="40" cy="35" r="3" fill="#1D4ED8"/>
+              <circle cx="50" cy="30" r="3" fill="#1D4ED8"/>
+              <circle cx="45" cy="70" r="3" fill="#1D4ED8"/>
+              <circle cx="60" cy="55" r="3" fill="#1D4ED8"/>
+              <circle cx="52" cy="50" r="3" fill="#1D4ED8"/>
+            </svg>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Interactive Coverage Map</h3>
+            <p class="text-slate-600">Full interactive map with route visualization coming soon. In the meantime, explore our region-wise coverage above or contact us for specific route availability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hub Locations -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Hub Locations</h2>
+        <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Five major logistics hubs strategically positioned for optimal national coverage and transit efficiency.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {hubs.map((hub, i) => (
+          <div class={`animate-on-scroll stagger-${Math.min(i + 1, 5)} flex items-start gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5`}>
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">{hub.city}</h3>
+              <p class="text-sm text-slate-600 mt-1">{hub.address}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,123 @@
+---
+const cargoTypes = ['Road Freight', 'Air Freight', 'Warehousing', 'Last Mile'];
+const weightOptions = ['Less than 500kg', '500kg - 2 ton', '2 ton - 10 ton', '10+ ton'];
+---
+
+<form class="space-y-5" action="#" method="POST" novalidate>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div>
+      <label for="full-name" class="block text-sm font-medium text-slate-700 mb-1.5">Full Name</label>
+      <input
+        type="text"
+        id="full-name"
+        name="full_name"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+      />
+    </div>
+    <div>
+      <label for="company-name" class="block text-sm font-medium text-slate-700 mb-1.5">Company Name</label>
+      <input
+        type="text"
+        id="company-name"
+        name="company_name"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div>
+      <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+      />
+    </div>
+    <div>
+      <label for="phone" class="block text-sm font-medium text-slate-700 mb-1.5">Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div>
+      <label for="cargo-type" class="block text-sm font-medium text-slate-700 mb-1.5">Cargo Type</label>
+      <select
+        id="cargo-type"
+        name="cargo_type"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors bg-white"
+      >
+        <option value="">Select cargo type</option>
+        {cargoTypes.map((type) => (
+          <option value={type}>{type}</option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="weight" class="block text-sm font-medium text-slate-700 mb-1.5">Estimated Weight</label>
+      <select
+        id="weight"
+        name="weight"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors bg-white"
+      >
+        <option value="">Select weight range</option>
+        {weightOptions.map((option) => (
+          <option value={option}>{option}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div>
+      <label for="origin" class="block text-sm font-medium text-slate-700 mb-1.5">Origin City</label>
+      <input
+        type="text"
+        id="origin"
+        name="origin_city"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+      />
+    </div>
+    <div>
+      <label for="destination" class="block text-sm font-medium text-slate-700 mb-1.5">Destination City</label>
+      <input
+        type="text"
+        id="destination"
+        name="destination_city"
+        required
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5">Message / Additional Details</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="4"
+      required
+      class="w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-900 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors resize-y"
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary w-full text-base">
+    Request a Quote
+  </button>
+
+  <p class="text-sm text-slate-600 text-center">We'll respond within 4 business hours.</p>
+</form>
